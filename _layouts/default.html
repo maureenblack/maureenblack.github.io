@@ -16,6 +16,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFE0EE">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#14110f" : "#FFE0EE");
+    })();
+  </script>
   <title>{{ seo_title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <meta name="author" content="Maureen Wepngong">
@@ -93,6 +107,7 @@
   <link rel="preload" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/dm-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  <noscript><style>.theme-toggle{display:none !important}</style></noscript>
   <script src="{{ '/script.js' | relative_url }}" defer></script>
 </head>
 <body{% unless page.url == "/" %} id="top"{% endunless %}>

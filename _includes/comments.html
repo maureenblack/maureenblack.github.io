@@ -20,6 +20,18 @@
           data-loading="lazy"
           crossorigin="anonymous"
           async></script>
+        <script>
+          (function () {
+            var widget = document.currentScript && document.currentScript.previousElementSibling;
+            if (!widget) return;
+            var dark = document.documentElement.getAttribute("data-theme") === "dark";
+            var light = "{{ '/assets/giscus-theme.css' | absolute_url }}";
+            var night = "{{ '/assets/giscus-theme-dark.css' | absolute_url }}";
+            widget.setAttribute("data-theme-light", light);
+            widget.setAttribute("data-theme-dark", night);
+            widget.setAttribute("data-theme", dark ? night : light);
+          })();
+        </script>
         <noscript><p class="comments-note">Comments need JavaScript. You can also reply on <a href="https://github.com/{{ site.giscus.repo }}/discussions">GitHub Discussions</a>.</p></noscript>
       </div>
     </section>
