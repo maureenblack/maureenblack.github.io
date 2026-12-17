@@ -13,7 +13,7 @@ const SITE_CONFIG = Object.freeze({
   cpsPr: "https://github.com/cardano-foundation/CIPs/pull/1211",
   cv: "assets/Maureen-Wepngong-CV.pdf",
   productCv: "assets/cv/MaureenWepngongProductCV.pdf",
-  email: "maureen@giiyotech.com",
+  email: "maureen@giiyo.com",
   giiyo: "https://giiyotech.com/",
   koki: "https://kokiafrique.com/",
   googlePlay: "https://play.google.com/store/apps/details?id=com.giiyotech.koki",
