@@ -1,0 +1,46 @@
+/* Comment box theme for giscus: its dark theme, recoloured to the site brand.
+   giscus loads this from the live site, so changes show after a push. */
+@import url("https://giscus.app/themes/dark.css");
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://maureenblack.github.io/assets/fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+main {
+  --color-fg-default: #f4ece6;
+  --color-fg-muted: #c9b4a8;
+  --color-fg-subtle: #c9b4a8;
+  --color-canvas-default: #14110f;
+  --color-canvas-overlay: #1c1815;
+  --color-canvas-inset: #211c18;
+  --color-canvas-subtle: #211c18;
+  --color-border-default: #736055;
+  --color-border-muted: #4a3d36;
+  --color-accent-fg: #e8c4a4;
+  --color-accent-emphasis: #e8c4a4;
+  --color-accent-muted: #e8c4a433;
+  --color-accent-subtle: #4a3039;
+  --color-btn-text: #e8c4a4;
+  --color-btn-bg: #1c1815;
+  --color-btn-border: #736055;
+  --color-btn-hover-bg: #2a231e;
+  --color-btn-hover-border: #e8c4a4;
+  --color-btn-active-bg: #4a3039;
+  --color-btn-selected-bg: #4a3039;
+  --color-btn-primary-text: #14110f;
+  --color-btn-primary-bg: #e8c4a4;
+  --color-btn-primary-border: #e8c4a4;
+  --color-btn-primary-hover-bg: #d4a57a;
+  --color-btn-primary-hover-border: #d4a57a;
+  --color-btn-primary-selected-bg: #d4a57a;
+  --color-btn-primary-disabled-text: #14110fcc;
+  --color-btn-primary-disabled-bg: #e8c4a480;
+  --color-btn-primary-disabled-border: #e8c4a400;
+  --color-segmented-control-bg: #2a231e;
+  --color-segmented-control-button-bg: #1c1815;
+  --color-segmented-control-button-selected-border: #736055;
+  font-family: "DM Sans", Arial, sans-serif;
+}

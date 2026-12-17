@@ -105,6 +105,82 @@ if (menuButton && navigation) {
   compactNavigation.addEventListener("change", () => setMenuOpen(false));
 }
 
+// Theme follows the OS until a visitor chooses, then the choice is remembered.
+const themeToggle = document.querySelector(".theme-toggle");
+const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const THEME_KEY = "theme";
+const themeChrome = { light: "#FFE0EE", dark: "#14110f" };
+
+const systemTheme = () => (themeMedia.matches ? "dark" : "light");
+const activeTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+const giscusWidget = () => document.querySelector('script[src*="giscus.app/client.js"]');
+
+const giscusThemeUrl = (theme) => {
+  const widget = giscusWidget();
+  if (!widget) return "";
+  const chosen = theme === "dark" ? widget.getAttribute("data-theme-dark") : widget.getAttribute("data-theme-light");
+  return chosen || "";
+};
+
+const syncGiscus = (theme) => {
+  const widget = giscusWidget();
+  const url = giscusThemeUrl(theme);
+  if (!widget || !url) return;
+  widget.setAttribute("data-theme", url);
+  const frame = document.querySelector("iframe.giscus-frame");
+  if (frame && frame.contentWindow) {
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: url } } }, "https://giscus.app");
+  }
+};
+
+const applyTheme = (theme) => {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  if (themeColor) themeColor.setAttribute("content", themeChrome[theme]);
+  if (themeToggle) {
+    const dark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  syncGiscus(theme);
+};
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = activeTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+}
+
+applyTheme(activeTheme());
+
+themeMedia.addEventListener("change", () => {
+  let stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (stored === "light" || stored === "dark") return;
+  applyTheme(systemTheme());
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== THEME_KEY) return;
+  if (event.newValue === "light" || event.newValue === "dark") applyTheme(event.newValue);
+  else if (event.newValue === null) applyTheme(systemTheme());
+});
+
+let giscusSynced = false;
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://giscus.app" || !event.data || !event.data.giscus || giscusSynced) return;
+  giscusSynced = true;
+  syncGiscus(activeTheme());
+});
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
+});
+
 // Subtle reading-position feedback without scroll event handlers or animation.
 if ("IntersectionObserver" in window) {
   const navLinks = [...document.querySelectorAll("#primary-nav a[href^='#']")];
